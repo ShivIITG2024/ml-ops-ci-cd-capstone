@@ -1,1 +1,28 @@
- 
+stages:
+  download_data:
+    cmd: python src/data_loader.py
+    deps:
+      - src/data_loader.py
+    outs:
+      - data/raw/breast_cancer.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/raw/breast_cancer.csv
+      - params.yaml
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.joblib
+      - data/raw/breast_cancer.csv
+      - params.yaml
+    metrics:
+      - metrics.json:
+          cache: false
+
