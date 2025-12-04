@@ -1,6 +1,27 @@
-.venv/ 
-__pycache__/ 
-mlruns/ 
-.dvc/tmp/ 
-.dvc/cache/ 
-data/ 
+# python cache
+__pycache__/
+*.pyc
+
+# virtual environments
+.venv/
+
+# MLflow tracking
+mlruns/
+
+# DVC internal cache
+.dvc/tmp/
+.dvc/cache/
+
+# Ignore ALL data files, but allow DVC metafiles
+data/*
+!data/.gitignore
+!data/**/*.dvc
+!data/**/*.gitignore
+
+# ignore model artifacts (raw)
+models/*
+!models/.gitignore
+
+# logs
+logs/
+
